@@ -27,7 +27,7 @@ git clone https://github.com/tapis-project/tms_server.git
 
 ### As user `tms` initialize the PostgreSQL database
 Prior to installing TMSS Server for the first time the DB must be initialized by creating the database and schema.
-The database will be named `tmsdb` and the schema (aka user) will be named `tms`. Note that if this is a re-installation
+The database will be named `tms_db` and the schema (aka user) will be named `tms`. Note that if this is a re-installation
 and you wish to destructively remove a previous install you may use the script located at
 `deployment/postgres/tms_drop.sh`. To initialize the DB you will need to choose a DB user password, set two environment
 variables and run the init script, as follows:

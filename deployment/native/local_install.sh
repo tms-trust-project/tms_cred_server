@@ -274,7 +274,7 @@ echo "==========================================================================
 cat >> $DB_ENV_PATH << EOB
 PG_DEPLOYMENT="tms-postgres"
 PG_USER="tms"
-PG_DBNAME="tmsdb"
+PG_DBNAME="tms_db"
 PG_HOST="$TMS_DB_HOST"
 PG_PORT="$TMS_DB_PORT"
 PG_PASSWORD="$TMS_DB_USER_PASSWORD"

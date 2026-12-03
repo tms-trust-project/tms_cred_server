@@ -32,7 +32,7 @@ set -o pipefail
 TMS_DB_HOST="${TMS_DB_HOST:-localhost}"
 TMS_DB_PORT="${TMS_DB_PORT:-5432}"
 TMS_DB_USER="${TMS_DB_USER:-tms}"
-DB_NAME="${TMS_DB_DB_NAME:-tmsdb}"
+DB_NAME="${TMS_DB_DB_NAME:-tms_db}"
 if [ -z "${POSTGRES_PASSWORD}" ]; then
   echo "Please set env variables POSTGRES_PASSWORD, TMS_DB_USER_PASSWORD before running this script"
   exit 1

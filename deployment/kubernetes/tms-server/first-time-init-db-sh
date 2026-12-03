@@ -10,7 +10,7 @@
 export TMS_DB_HOST="${TMS_DB_HOST:-tms-postgres-18}"
 export TMS_DB_PORT="${TMS_DB_PORT:-5432}"
 export DB_USER=postgres
-export DB_NAME=tmsdb
+export DB_NAME=tms_db
 export TMS_DB_USER=tms
 export TMS_DB_SCHEMA=tms
 

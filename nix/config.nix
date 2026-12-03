@@ -12,7 +12,7 @@
     TMS_SERVER_URLS = ["https://192.168.64.21:1234/v1"];
     # TMS_DB_HOST = "localhost";
     # TMS_DB_PORT = 4323;
-    # TMS_DB_DB_NAME = "tmsdb";
+    # TMS_DB_DB_NAME = "tms_db";
     # TMS_DB_USER = "tms";
     # TMS_DB_USER_PASSWORD = "password";
     # TMS_SSL_CERT_PATH = "";

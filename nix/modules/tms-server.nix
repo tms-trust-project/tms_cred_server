@@ -62,7 +62,7 @@
             };
             TMS_DB_DB_NAME = lib.mkOption {
               type = lib.types.str;
-              default = "tmsdb";
+              default = "tms_db";
               description = "Database to use by TMS Server";
             };
             TMS_DB_USER = lib.mkOption {

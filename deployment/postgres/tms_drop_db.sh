@@ -13,7 +13,7 @@ fi
 PSQL_CMD="psql --host=${TMS_DB_HOST} --port=${TMS_DB_PORT}"
 
 DB_USER=postgres
-DB_NAME=tmsdb
+DB_NAME=tms_db
 DB_SCHEMA=tms
 
 if [ -z "${POSTGRES_PASSWORD}" ]; then

@@ -17,7 +17,7 @@ TMS_DB_HOST="${TMS_DB_HOST:-localhost}"
 TMS_DB_PORT="${TMS_DB_PORT:-5432}"
 DB_USER="${POSTGRESS_USER:-postgres}"
 TMS_DB_USER="${TMS_DB_USER:-tms}"
-DB_NAME="${TMS_DB_DB_NAME:-tmsdb}"
+DB_NAME="${TMS_DB_DB_NAME:-tms_db}"
 DB_SCHEMA=tms
 
 PSQL_CMD="psql --host=${TMS_DB_HOST} --port=${TMS_DB_PORT}"

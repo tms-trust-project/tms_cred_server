@@ -59,7 +59,7 @@ if [ -r "$TMS_PORTAL_SQL_FILE" ]; then
   $HOME/src_git/tms_portal/deploy/createConfigData.sh \
      -v $HOME/tms-portal/deployment/tms_portal_vars.sh -o $HOME/tms-portal/local/init.sql
   # Seed config for tms-portal from file $HOME/tms-portal/local/init.sql
-  cat "$TMS_PORTAL_SQL_FILE" | kubectl exec -i deploy/tms-postgres-18 -- psql -U tms tmsdb
+  cat "$TMS_PORTAL_SQL_FILE" | kubectl exec -i deploy/tms-postgres-18 -- psql -U tms tms_db
 else
   echo "NOTE: TMS Portal init sql file not found. Initial seeding for tms-portal will not be done"
   echo "File: $TMS_PORTAL_SQL_FILE Portal init sql file not found."
@@ -70,7 +70,7 @@ echo " Seeding test allowed_redirects if init file present"
 echo "---------------------------------------------------"
 TMS_TEST_SQL_FILE="$HOME/tms-portal/local/init_test.sql"
 if [ -r "$TMS_TEST_SQL_FILE" ]; then
-  cat "$TMS_TEST_SQL_FILE" | kubectl exec -i deploy/tms-postgres-18 -- psql -U tms tmsdb
+  cat "$TMS_TEST_SQL_FILE" | kubectl exec -i deploy/tms-postgres-18 -- psql -U tms tms_db
 else
   echo "NOTE: Seed file for test allowed redirects not found. Skipping."
   echo "File: $TMS_TMS_TEST_SQL_FILE init sql file not found."

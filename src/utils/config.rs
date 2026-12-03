@@ -78,10 +78,10 @@ const ENV_TMS_DB_USER_PASSWORD : &str = "TMS_DB_USER_PASSWORD";
 const ENV_TMS_RESOURCES_DIR : &str = "TMS_RESOURCES_DIR";
 
 // Database config defaults.
-// DB URL example: "postgres://tms:password@localhost:5432/tmsdb";
+// DB URL example: "postgres://tms:password@localhost:5432/tms_db";
 const DB_HOST_DEFAULT: &str = "localhost";
 const DB_PORT_DEFAULT: u16 = 5432;
-const DB_DB_NAME_DEFAULT: &str = "tmsdb";
+const DB_DB_NAME_DEFAULT: &str = "tms_db";
 const DB_USER_DEFAULT: &str = "tms";
 pub const DB_TRUE : bool = true;
 
@@ -714,7 +714,7 @@ pub fn init_runtime_context() -> RuntimeCtx {
     let db_port = env::var(ENV_TMS_DB_PORT).unwrap_or_else(|_| {DB_PORT_DEFAULT.to_string()});
     let db_name = env::var(ENV_TMS_DB_DB_NAME).unwrap_or_else(|_| {DB_DB_NAME_DEFAULT.to_string()});
 
-    // Construct DB URL. Example: "postgres://tms:password@localhost:5432/tmsdb";
+    // Construct DB URL. Example: "postgres://tms:password@localhost:5432/tms_db";
     let db_url = format!("postgres://{}:{}@{}:{}/{}", db_username, db_passwd, db_host, db_port, db_name);
 
     // Initialize database

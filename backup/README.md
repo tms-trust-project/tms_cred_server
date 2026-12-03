@@ -13,7 +13,7 @@ For 0.3.0 and later use POSTGRES.
 For POSTGRES the file ~tms/.tms/local/tms-db-env must contain the DB configuration, for example:
 ```
 PG_USER=tms
-PG_DBNAME=tmsdb
+PG_DBNAME=tms_db
 PG_HOST="localhost"
 PG_PORT="5432"
 PG_PASSWORD="*******"
