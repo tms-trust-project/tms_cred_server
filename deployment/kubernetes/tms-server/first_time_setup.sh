@@ -48,4 +48,4 @@ kubectl wait --timeout=500s --for=condition=available deploy/tms-server
 echo "---------------------------------------------------"
 echo " Setting up ingress network access"
 echo "---------------------------------------------------"
-kubectl apply -f tms-server-ingress.yml
+kubectl apply -f tms-server-dev-ingress.yml

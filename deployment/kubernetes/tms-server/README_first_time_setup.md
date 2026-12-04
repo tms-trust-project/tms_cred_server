@@ -8,16 +8,12 @@ First time deployment in kubernetes
    "postgres-tms-user-password". When base64 encoding a secret before placing it a yml file be sure to use "echo -n".
 4. If not using the default DB host and port then update the kubernetes environment variables to also set those
    as desired. See script "first-time-init-db-sh" for the default DB host and port.
-5. Set up init data in $HOME/tms-portal/local
-6. Run the script first_time_setup.sh. This script will:
+5. Run the script first_time_setup.sh. This script will:
     - Run first-time-init-db-sh as a kubernetes job.
     - Create a pvc.
     - Run first-time-setup-sh as a kubernetes job.
     - Deploy tms-server.
     - Set up ingress network access.
-    - Seed initial config for tms-port if init file present: $HOME/tms-portal/local/init.sql
-    - Seed test allowed_redirects if init file present: $HOME/tms-portal/local/init_test.sql
-    - Re-deploy tms-portal deployment files present: $HOME/tms-portal/deployment
 
 The service database role (i.e. user) and schema are initially created when the postgres database for the
 TMS Server service is first deployed. The script containing SQL is run using a kubernetes job.
