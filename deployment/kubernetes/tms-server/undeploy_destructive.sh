@@ -25,7 +25,7 @@ case $resp in
 esac
 echo
 echo "---------------------------------------------------"
-echo " Removing jobs"
+echo " Removing kubernetes jobs"
 echo "---------------------------------------------------"
 echo
 kubectl delete -f first-time-setup.yml 2>/dev/null
@@ -44,20 +44,6 @@ kubectl create configmap tms-drop-db-configmap --from-file tms-drop-db-sh
 kubectl apply -f tms-drop-db.yml
 kubectl wait --timeout=200s --for=condition=complete job/tms-drop-db
 
-# Bring down tms-portal if we have a deploy file for it
-TMS_PORTAL_DEPLOY_DIR="$HOME/tms-portal/deployment"
-if [ -f "$TMS_PORTAL_DEPLOY_DIR/deploy.yml" ]; then
- echo "---------------------------------------------------"
- echo " Un-deploying TMS portal"
- echo "---------------------------------------------------"
-  cd ${TMS_PORTAL_DEPLOY_DIR} || exit
-  ./burndown
-else
- echo "---------------------------------------------------"
- echo " Skipping undeploy of TMS portal. Directory not found. Directory: $TMS_PORTAL_DEPLOY_DIR"
- echo "---------------------------------------------------"
-fi
-cd $PRG_PATH || exit
 echo
 echo "---------------------------------------------------"
 echo " Undeploying TMS server and removing PVC"
