@@ -135,43 +135,20 @@ pub struct TmsDirs {
 // ***************************************************************************
 // ---------------------------------------------------------------------------
 // TMS CommandLineArgs:
-// These are combined with values from the config file to determine final settings.
-// During initial set up the config file is not used so arguments need to be set here if needed.
-// Arguments:
-//  -r, --root-dir <root-dir> Installation directory.
-//  -?, --db-host Database host name. Default is localhost.
-//  -?, --db-port Database port. Default is 5432
-//  -?  --db-user Database user. Default is tms.
-//  -?  --db-password Database password.
-//  -V, --version Version information
-//  -h, --help Display help information
-//
-//  NOTE on DB settings: They may be passed in on the command line, set as environment variables
-//       or defined in the config file. But during initial install if a value is not the default
-//       then it must be set as a command line argument or environment variable.
-//       Precedence: command line, environment variable, config file
-//
 // ---------------------------------------------------------------------------
 #[derive(Debug, Parser)]
 #[command(name = "tms_server", about = "Command line arguments for TMS Server.")]
 pub struct TmsCmdArgs {
     // NOTE: Special triple slash comments provide info for clap help display
-    /// Create directories and initial database records and then exit.
-    ///
-    /// Directories will be under specified root directory. Precedence:
-    ///
-    ///   1. Command line argument `--root_dir`,
-    ///
-    ///   2. Otherwise, if set, the value of the environment variable TMS_ROOT_DIR,
-    ///
-    ///   3. Otherwise, $HOME/tms
+    /// Show the version and exit
     #[arg(short, long)]
     pub version: bool,
-    /// Specify TMS root install directory.
-    ///
-    /// This directory contains all the files TMS uses during execution.
+    /// Specify TMS root install directory. Contains all the files used during execution.
     #[arg(short, long)]
     pub root_dir: Option<String>,
+    /// Initialize the TMS DB Schema. Normally done by tms-api server.
+    #[arg(long)]
+    pub init_db: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -719,7 +696,7 @@ pub fn init_runtime_context() -> RuntimeCtx {
 
     // Initialize database
     info!("Connecting to DB URL: {}", db_url);
-    let db :Pool<Postgres> = block_on(db_init::init_db(db_url.as_str()));
+    let db :Pool<Postgres> = block_on(db_init::init_db(db_url.as_str(), TMS_CMD_ARGS.init_db));
 
     // Return the runtime context.
     RuntimeCtx {parms, db, authz: &AUTHZ_ARGS, tms_dirs: &TMS_DIRS}

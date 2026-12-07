@@ -22,5 +22,5 @@ TAG=$1
 
 # Build image
 cd $PRG_PATH/../.. || exit
-echo docker build -t "tapis/tms-server:"${TAG} -f $PRG_PATH/Dockerfile_040 .
-docker build -t "tapis/tms-server:"${TAG} -f $PRG_PATH/Dockerfile_040 .
+echo docker build -t "tapis/tms-server:"${TAG} -f $PRG_PATH/Dockerfile .
+docker build -t "tapis/tms-server:"${TAG} -f $PRG_PATH/Dockerfile .
