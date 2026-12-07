@@ -19,6 +19,10 @@ PRG_RELPATH=$(dirname "$0")
 cd "$PRG_RELPATH"/. || exit
 PRG_PATH=$(pwd)
 
+if [ "$1" == "-DB" ]; then
+  DO_DB=true
+fi
+
 if [ "${DO_DB}" == "true" ]; then
   echo "---------------------------------------------------"
   echo " Initializing the DB"
