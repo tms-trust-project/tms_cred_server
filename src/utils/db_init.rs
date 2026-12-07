@@ -26,22 +26,24 @@ pub async fn init_db(url: &str) -> Pool<Postgres> {
         .min_connections(POOL_MIN_CONNECTIONS).max_connections(POOL_MAX_CONNECTIONS)
         .connect(url).await.expect("Failed to connect to Postgres");
 
-    // Locate the migration files.
-    let tdir = &TMS_DIRS.migrations_dir;
-    let migrations = std::path::Path::new(tdir);
-
-    // Run the migrations.
-    let migration_results = sqlx::migrate::Migrator::new(migrations)
-        .await
-        .expect("Migration failed")
-        .run(&db)
-        .await;
-    match migration_results {
-        Ok(_) => info!("Migration success"),
-        Err(error) => {
-            panic!("Migration run error: {}", error);
-        }
-    }
-    info!("migration: {:?}", migration_results);
+    //TODO Remove in favor of DB creation and init during TMS-API deployment.
+    //     Previously TMS-API (i.e. TMS PORTAL) depended on TMS Credential server setting up the DB.
+    // // Locate the migration files.
+    // let tdir = &TMS_DIRS.migrations_dir;
+    // let migrations = std::path::Path::new(tdir);
+    //
+    // // Run the migrations.
+    // let migration_results = sqlx::migrate::Migrator::new(migrations)
+    //     .await
+    //     .expect("Migration failed")
+    //     .run(&db)
+    //     .await;
+    // match migration_results {
+    //     Ok(_) => info!("Migration success"),
+    //     Err(error) => {
+    //         panic!("Migration run error: {}", error);
+    //     }
+    // }
+    // info!("migration: {:?}", migration_results);
     db
 }

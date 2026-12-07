@@ -2,16 +2,20 @@
 #
 # Destructive uninstall of TMS DB and TMS server
 #
+echo "---------------------------------------------------"
+echo " Uninstall of TMS Credential Server"
+echo "---------------------------------------------------"
+echo
+
+DO_DB=false
+
 PrgName=$(basename "$0")
 # Determine absolute path to location from which we are running and change to that directory.
 RUN_DIR=$(pwd)
 PRG_RELPATH=$(dirname "$0")
 cd "$PRG_RELPATH"/. || exit
 PRG_PATH=$(pwd)
-echo "---------------------------------------------------"
-echo " Destructive uninstall of TMS DB and Server"
-echo "---------------------------------------------------"
-echo
+
 echo "======================================================================================="
 echo "======= WARNING ======= WARNING ======= WARNING ======= WARNING ======= WARNING ======="
 echo "======================================================================================="
@@ -34,15 +38,18 @@ kubectl delete -f tms-server-sleep.yml 2>/dev/null
 kubectl delete -f first-time-init-db.yml 2>/dev/null
 kubectl delete -f tms-drop-db.yml 2>/dev/null
 echo
-echo "---------------------------------------------------"
-echo " Dropping the TMS database"
-echo "---------------------------------------------------"
-echo
-kubectl delete configmap tms-drop-db-configmap
-kubectl delete -f tms-drop-db.yml 2>/dev/null
-kubectl create configmap tms-drop-db-configmap --from-file tms-drop-db-sh
-kubectl apply -f tms-drop-db.yml
-kubectl wait --timeout=200s --for=condition=complete job/tms-drop-db
+
+if [ "${DO_DB}" == "true" ]; then
+  echo "---------------------------------------------------"
+  echo " Dropping the TMS database"
+  echo "---------------------------------------------------"
+  echo
+  kubectl delete configmap tms-drop-db-configmap
+  kubectl delete -f tms-drop-db.yml 2>/dev/null
+  kubectl create configmap tms-drop-db-configmap --from-file tms-drop-db-sh
+  kubectl apply -f tms-drop-db.yml
+  kubectl wait --timeout=200s --for=condition=complete job/tms-drop-db
+fi
 
 echo
 echo "---------------------------------------------------"

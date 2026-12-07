@@ -10,6 +10,8 @@ echo " Running first time setup and start for TMS Server"
 echo "---------------------------------------------------"
 echo
 
+DO_DB=false
+
 PrgName=$(basename "$0")
 # Determine absolute path to location from which we are running and change to that directory.
 RUN_DIR=$(pwd)
@@ -17,14 +19,16 @@ PRG_RELPATH=$(dirname "$0")
 cd "$PRG_RELPATH"/. || exit
 PRG_PATH=$(pwd)
 
-echo "---------------------------------------------------"
-echo " Initializing the DB"
-echo "---------------------------------------------------"
-kubectl delete configmap tms-first-time-init-db-configmap 2>/dev/null
-kubectl delete -f first-time-init-db.yml 2>/dev/null
-kubectl create configmap tms-first-time-init-db-configmap --from-file first-time-init-db-sh
-kubectl apply -f first-time-init-db.yml
-kubectl wait --timeout=500s --for=condition=complete job/tms-first-time-init-db
+if [ "${DO_DB}" == "true" ]; then
+  echo "---------------------------------------------------"
+  echo " Initializing the DB"
+  echo "---------------------------------------------------"
+  kubectl delete configmap tms-first-time-init-db-configmap 2>/dev/null
+  kubectl delete -f first-time-init-db.yml 2>/dev/null
+  kubectl create configmap tms-first-time-init-db-configmap --from-file first-time-init-db-sh
+  kubectl apply -f first-time-init-db.yml
+  kubectl wait --timeout=500s --for=condition=complete job/tms-first-time-init-db
+fi
 
 echo "---------------------------------------------------"
 echo " Creating PVC"
