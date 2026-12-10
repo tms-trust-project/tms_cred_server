@@ -115,9 +115,7 @@ pub const GET_PUBKEY: &str = concat!(
     "FROM pubkeys WHERE host_login_user = $1 AND host = $2 AND public_key_fingerprint = $3"
 );
 
-pub const DELETE_PUBKEY: &str = concat!(
-    "DELETE FROM pubkeys WHERE client_id = $1 AND host = $2 AND public_key_fingerprint = $3"
-);
+pub const DELETE_PUBKEY: &str = "DELETE FROM pubkeys WHERE client_id = $1 AND host = $2 AND public_key_fingerprint = $3";
 
 // ========================= admins table ===========================
 pub const SEL_ADMIN_EXISTS: &str = "SELECT EXISTS(SELECT 1 FROM admins WHERE admin_user = $1)";

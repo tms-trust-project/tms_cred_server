@@ -132,7 +132,7 @@ impl RespNewSshKeys {
            host_login_user: String, public_key_fingerprint: String, key_type: String,
            key_bits: String, max_uses: String, remaining_uses: String, expires_at: DateTime<Utc>)
         -> Self {
-        Self {result_code: result_code.to_string(), 
+        Self {result_code: result_code.to_string(),
               result_msg: result_msg.to_string(), 
               private_key, public_key, public_key_fingerprint, host_login_user,
               key_type, key_bits, max_uses, remaining_uses, expires_at,
@@ -171,7 +171,7 @@ impl RespNewSshKeys {
             Ok(c) => c,
             Err(e) => {
                 let msg = format!("Unable to fetch client. ClientId: {} TmsUserId: {} Error: {}",
-                                  client_id, req.tms_identity, e.to_string());
+                                  client_id, req.tms_identity, e);
                 return Ok(make_http_400(msg));
             }
         };
@@ -198,12 +198,12 @@ impl RespNewSshKeys {
         if RUNTIME_CTX.parms.config.enable_implicit && matches!(client.tms_mode, TmsMode::ImplicitTrust) {
             trace!("Createkey implicit");
             trace!("Createkey creating implicit_mode records");
-            match setup_implicit_mode_records(&req, &*client_id).await {
+            match setup_implicit_mode_records(req, &client_id).await {
                 Ok(_) => {}
                 Err(e) => {
                     let msg =
                         format!("ImplicitTrustMode Error setting up implicit trust records. ClientId: {} TmsUserId: {} Error: {}",
-                                client_id, req.tms_identity, e.to_string());
+                                client_id, req.tms_identity, e);
                     error!("{}", msg);
                     return Ok(make_http_400(msg));
                 }
@@ -265,7 +265,7 @@ impl RespNewSshKeys {
             Err(e) => {
                 let msg =
                     format!("Unable to fetch host_login_user. ClientId: {} TmsUserId: {} RpId: {} RpAcct: {} Error: {}.",
-                             client_id, req.tms_identity, req.rp_id, req.rp_account, e.to_string());
+                             client_id, req.tms_identity, req.rp_id, req.rp_account, e);
                 error!("{}", msg);
                 return Ok(make_http_400(msg));
             }
@@ -300,9 +300,9 @@ impl RespNewSshKeys {
             max_uses,
             remaining_uses,
             ttl_minutes,
-            expires_at.clone(),
-            now.clone(),
-            now.clone(),
+            expires_at,
+            now,
+            now,
         );
 
         // Insert the new key record.
@@ -354,7 +354,7 @@ async fn setup_implicit_mode_records(req: &ReqNewSshKeys, client_id: &str) -> Re
         Err(e) => {
             let msg =
                 format!("Host login extracted from TMS identity is invalid. HostLoginUser: {} Error: {}",
-                        host_login_user, e.to_string());
+                        host_login_user, e);
             return Err(msg);
         }
     }

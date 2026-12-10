@@ -56,7 +56,7 @@ pub async fn create_pubkey_dependencies(parms: ImplicitModeDependencyParms) -> R
 
     // --------------------- Insert tms_identity record ------------------------
     // Required inputs: tms_identity
-    let count = insert_tms_id(&*parms.tms_identity, DB_TRUE).await?;
+    let count = insert_tms_id(&parms.tms_identity, DB_TRUE).await?;
     if count > 0 {
         insert_count += count;
         info!("ImplicitMode: TMS_IDENTITY created. TmsUserId: {}.", parms.tms_identity);
@@ -71,9 +71,9 @@ pub async fn create_pubkey_dependencies(parms: ImplicitModeDependencyParms) -> R
         parms.rp_id.clone(),
         parms.rp_account.clone(),
         DB_TRUE,
-        now.clone(),
-        now.clone(),
-        now.clone(),
+        now,
+        now,
+        now,
     );
 
     // Insert rp_login if not already present.
@@ -94,8 +94,8 @@ pub async fn create_pubkey_dependencies(parms: ImplicitModeDependencyParms) -> R
         parms.rp_id.clone(),
         parms.rp_account.clone(),
         expires_at,
-        now.clone(),
-        now.clone()
+        now,
+        now
     );
 
     // Insert if not already present.
@@ -113,8 +113,8 @@ pub async fn create_pubkey_dependencies(parms: ImplicitModeDependencyParms) -> R
         parms.rp_id.clone(),
         parms.rp_account.clone(),
         parms.host_login_user.clone(),
-        now.clone(),
-        now.clone()
+        now,
+        now
     );
     // Insert not already present.
     let count = insert_acct_host_login(input_record).await?;

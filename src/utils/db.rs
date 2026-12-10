@@ -46,19 +46,6 @@ const MAX_USES: i32 = i32::MAX;
 const MAX_TTL_MINUTES: i32 = i32::MAX;
 const KEY_TYPE: KeyType = KeyType::Ed25519;
 
-/** Multiple Query Transactions
- * 
- * A note on concurrency and the multiple query transactions contained in this file
- * and others in TMS.  The sqlite documentation on concurrency indicates that locks
- * are acquired on database files, not at the row or table level.  One can only assume
- * that the lock holders are threads, whether in the same or different processes.  
- * 
- * To avoid the possibility of deadlocks in TMS, avoid mixing read and write operations 
- * on multiple tables in the same transaction.  In places where that is necessary, make 
- * sure there are no other transactions that issue multiple SQL calls on different 
- * tables in a different order, which could lead to conflicts and deadlocks.
-*/
-
 /*
  * Insert a Tms identity record. Idempotent. ON CONFLICT DO NOTHING
  */
@@ -169,9 +156,9 @@ pub async fn insert_new_test_pubkey_if_none(test_tms_identity: String, test_rp_a
         MAX_USES,
         remaining_uses,
         MAX_TTL_MINUTES,
-        expires_at.clone(),
-        now.clone(),
-        now.clone(),
+        expires_at,
+        now,
+        now,
     );
 
     info!("Creating key-pair for ClientId: {} TmsUserId: {} RPId: {} RPAcct: {} Host: {} HostLoginUser: {}",
@@ -281,7 +268,7 @@ pub async fn create_default_admin() -> Result<u64> {
  * default admin user. This only happens when the --install option was specified and this program
  * terminates after installation with the secret information visible to user.
  */
-fn print_write_admin_info(dft_key_str: &String) -> Result<()> {
+fn print_write_admin_info(dft_key_str: &str) -> Result<()> {
     // Compile time literal concatenation.
     let prefix = concat!(
         "\n***************************************************************************",
@@ -340,12 +327,12 @@ pub async fn create_test_clients() -> Result<u64> {
             TEST_RP_ID.to_string(),
             TEST_TMS_MODE,
             DB_TRUE,
-            now.clone(),
-            now.clone(),
+            now,
+            now,
         );
 
         let inserts = insert_new_client(client_input).await?;
-        inserts_total = inserts_total + inserts;
+        inserts_total += inserts;
     }
 
     // Client for Tapis testing
@@ -359,11 +346,11 @@ pub async fn create_test_clients() -> Result<u64> {
             TEST_RP_ID.to_string(),
             TEST_TMS_MODE,
             DB_TRUE,
-            now.clone(),
-            now.clone(),
+            now,
+            now,
         );
         let inserts = insert_new_client(client_input).await?;
-        inserts_total = inserts_total + inserts;
+        inserts_total += inserts;
     }
 
     Ok(inserts_total)
@@ -397,11 +384,11 @@ pub async fn create_test_idps() -> Result<u64> {
             IMPLICIT_MODE_PROVIDER_TYPE.to_string(),
             TEST_SUPPORTS_FALSE,
             TEST_SUPPORTS_FALSE,
-            now.clone(),
-            now.clone()
+            now,
+            now
         );
         let inserts = insert_new_idp(idp_input).await?;
-        inserts_total = inserts_total + inserts;
+        inserts_total += inserts;
     }
 
     // IdP for Tapis testing
@@ -420,11 +407,11 @@ pub async fn create_test_idps() -> Result<u64> {
             IMPLICIT_MODE_PROVIDER_TYPE.to_string(),
             TEST_SUPPORTS_FALSE,
             TEST_SUPPORTS_FALSE,
-            now.clone(),
-            now.clone()
+            now,
+            now
         );
         let inserts = insert_new_idp(idp_input).await?;
-        inserts_total = inserts_total + inserts;
+        inserts_total += inserts;
     }
 
     Ok(inserts_total)
@@ -460,11 +447,11 @@ pub async fn create_test_rps() -> Result<u64> {
             IMPLICIT_MODE_PROVIDER_TYPE.to_string(),
             TEST_SUPPORTS_FALSE,
             TEST_SUPPORTS_FALSE,
-            now.clone(),
-            now.clone()
+            now,
+            now
         );
         let inserts = insert_new_idp(idp_input).await?;
-        inserts_total = inserts_total + inserts;
+        inserts_total += inserts;
     }
 
     Ok(inserts_total)
@@ -506,7 +493,7 @@ pub async fn create_test_data() -> Result<u64> {
 
         // First create a TMS identity in table tms_identities
         info!("Creating TMS identity record for TMS user: {}", test_tms_identity.clone());
-        insert_tms_id(&*test_tms_identity, DB_TRUE).await?;
+        insert_tms_id(&test_tms_identity, DB_TRUE).await?;
 
         info!("Creating test records for tms identity. TmsUserId: {} rp_id: {} rp_account {} host: {}",
               test_tms_identity, TEST_RP_ID, test_rp_account, test_host);
@@ -715,12 +702,12 @@ pub async fn is_tms_id_enabled(tms_id: &String) -> Result<bool>
 // ---------------------------------------------------------------------------
 // get_client_result:
 // ---------------------------------------------------------------------------
-pub async fn get_client_result(client_id: &String) -> Result<Client> {
+pub async fn get_client_result(client_id: &str) -> Result<Client> {
     let mut tx = RUNTIME_CTX.db.begin().await?;
 
     // Create the select statement.
     let result = sqlx::query(GET_CLIENT)
-        .bind(client_id.clone())
+        .bind(client_id)
         .fetch_optional(&mut *tx)
         .await?;
     tx.commit().await?;
@@ -738,10 +725,10 @@ pub async fn get_client_result(client_id: &String) -> Result<Client> {
 // ---------------------------------------------------------------------------
 // get_host_login_user_result:
 // ---------------------------------------------------------------------------
-pub async fn get_host_login_user_result(rp_id: &String, rp_account: &String) -> Result<String> {
+pub async fn get_host_login_user_result(rp_id: &str, rp_account: &str) -> Result<String> {
     let mut tx = RUNTIME_CTX.db.begin().await?;
     let result = sqlx::query_scalar(GET_HOST_LOGIN_USER)
-        .bind(rp_id.clone()).bind(rp_account.clone())
+        .bind(rp_id).bind(rp_account)
         .fetch_optional(&mut *tx).await?;
     tx.commit().await?;
     match result {
